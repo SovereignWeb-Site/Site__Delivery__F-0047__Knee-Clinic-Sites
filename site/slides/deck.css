@@ -72,3 +72,5 @@ body.present.shownotes .notes{display:block;position:fixed;left:0;right:0;bottom
 .pagefoot{color:#e8eaee;text-align:center;padding:8px 16px 24px;font-size:14px}.pagefoot a{color:#5eead4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{body{background:none}.head,.pagefoot,.bar,.progress,.notes,.overview{display:none!important}main.deck{width:1280px;gap:0;padding:0}.s{width:1280px;height:720px;--u:1px}}
+.split > div{display:flex;flex-direction:column;gap:calc(18*var(--u))}
+.bar span{background:#3b4250;border-radius:8px;padding:9px 10px;color:#fff}
