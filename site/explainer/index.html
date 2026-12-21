@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The growing knee: an interactive explainer (mock-up)</title>
+<meta name="description" content="A mock-up of an interactive explainer for parents and children: bend the knee, see the growth plates, tap a part to read about it. Draft wording for the surgeon to check.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="F-0047: Knee clinic sites">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://sovereignweb-site.github.io/Site__Delivery__F-0047__Knee-Clinic-Sites/explainer/">
+<meta property="og:title" content="The growing knee: an interactive explainer (mock-up)">
+<meta property="og:description" content="Bend the knee, see the growth plates, tap a part to read about it. A mock-up for discussion.">
+<meta property="og:image" content="https://sovereignweb-site.github.io/Site__Delivery__F-0047__Knee-Clinic-Sites/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="F-0047: a review of the knee clinic sites.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The growing knee: an interactive explainer (mock-up)">
+<meta name="twitter:description" content="Bend the knee, see the growth plates, tap a part to read about it. A mock-up for discussion.">
+<meta name="twitter:image" content="https://sovereignweb-site.github.io/Site__Delivery__F-0047__Knee-Clinic-Sites/card.png">
+<link rel="icon" href="../assets/knee.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="explainer.css">
+<script src="explainer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="brand" href="../">F-0047 · Knee clinic sites</a>
+<nav aria-label="Main"><a href="../review/">Review</a><a href="../proposals/">Rewrite</a><a href="./" aria-current="page">Explainer</a><a href="../slides/">Slides</a></nav></div></header>
+<main id="main">
+<p class="kicker">Proposal 2 · a mock-up</p>
+<h1>The growing knee</h1>
+<p class="lead">An interactive explainer for parents and children, in the style of the knee pieces on health.sovereignweb.site. Bend the knee, switch between a growing child and a grown-up, and tap any part to read about it.</p>
+<p class="note clin"><b>Draft for discussion.</b> The drawing is a simple illustration, not to scale. The wording has not yet been checked by the surgeon and is not medical advice. Nothing here is on the clinic's live site.</p>
+
+<div class="ex">
+<figure class="stage">
+<svg id="knee" viewBox="-60 0 460 600" role="img" aria-labelledby="kt kd">
+<title id="kt">A knee seen from the side</title>
+<desc id="kd">The thigh bone above, the shin bone below, the kneecap in front, with the growth plates, the ACL, the meniscus and the tendons. The lower leg turns as the knee bends.</desc>
+<defs>
+<linearGradient id="bone" x1="0" x2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset=".5" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e3d7bd"/></linearGradient>
+</defs>
+<!-- the leg's outline, for context -->
+<path class="skin" d="M120,0 L280,0 C285,120 290,220 268,290 L132,290 C112,220 115,120 120,0 Z"/>
+<g id="lower">
+<path class="skin" d="M132,290 L268,290 C272,340 262,380 250,430 C240,500 236,560 236,600 L164,600 C160,560 150,500 146,440 C136,390 128,340 132,290 Z"/>
+<rect class="part bone fib" data-part="tibia" x="147" y="345" width="13" height="255" rx="6"/>
+<path class="part bone" data-part="tibia" tabindex="0" role="button" aria-label="Shin bone" d="M158,318 C162,309 238,309 242,318 L240,340 C233,356 222,366 222,382 L220,600 L184,600 L182,382 C182,366 168,356 160,340 Z"/>
+<path class="part plate" data-part="plates" d="M163,336 Q181,330 200,336 T238,336"/>
+<path class="part men" data-part="meniscus" tabindex="0" role="button" aria-label="Meniscus" d="M160,315 Q170,305 186,311 L186,315 Z M214,311 Q230,305 240,315 L214,315 Z"/>
+</g>
+<path class="part bone" data-part="femur" tabindex="0" role="button" aria-label="Thigh bone" d="M180,0 L180,205 C176,236 160,256 162,284 C165,314 235,316 238,288 C241,258 224,236 220,205 L220,0 Z"/>
+<path class="part plate" data-part="plates" tabindex="0" role="button" aria-label="Growth plates" d="M166,246 Q183,240 200,246 T234,246"/>
+<path id="acl" class="part lig" data-part="acl" tabindex="0" role="button" aria-label="Anterior cruciate ligament" d="M188,286 L214,320"/>
+<path id="qtendon" class="part tend" data-part="tendons" d="M226,150 Q250,200 245,241"/>
+<path id="ptendon" class="part tend" data-part="tendons" tabindex="0" role="button" aria-label="Tendons" d="M245,293 L232,372"/>
+<g id="patella"><ellipse class="part bone" data-part="patella" tabindex="0" role="button" aria-label="Kneecap" cx="0" cy="0" rx="12" ry="26"/></g>
+</svg>
+<figcaption>Illustration, not to scale. The lower leg turns about one point here; a real knee rolls and glides.</figcaption>
+</figure>
+
+<div class="panel">
+<div class="ctrl">
+<label for="bend">Bend the knee <output id="bendOut" for="bend">0°</output></label>
+<input id="bend" type="range" min="0" max="120" step="1" value="0">
+<button type="button" id="play" aria-pressed="false">Play</button>
+</div>
+<fieldset class="age"><legend>Whose knee?</legend>
+<label><input type="radio" name="age" value="child" checked> A growing child</label>
+<label><input type="radio" name="age" value="adult"> A grown-up</label>
+</fieldset>
+<div class="parts" role="group" aria-label="Parts of the knee">
+<button type="button" data-part="femur">Thigh bone</button><button type="button" data-part="tibia">Shin bone</button><button type="button" data-part="patella">Kneecap</button><button type="button" data-part="plates">Growth plates</button><button type="button" data-part="acl">ACL</button><button type="button" data-part="meniscus">Meniscus</button><button type="button" data-part="tendons">Tendons</button>
+</div>
+<div id="info" class="info" aria-live="polite"><h3>Growth plates</h3><p></p></div>
+</div>
+</div>
+
+<h2>How this would be used</h2>
+<ul>
+<li>On the children's site, beside the pages on growing knees, so a parent and child can look at it together before a first visit.</li>
+<li>The same drawing, with the parts switched on one at a time, becomes the opening of a short explainer film.</li>
+<li>Each condition page could open the drawing at the right part: the kneecap for kneecap problems, the ACL for ligament injuries.</li>
+<li>Every line of text is checked by the surgeon before anything is proposed for the live site.</li>
+</ul>
+<p>Next for the cell: the designer refines the drawing, the dev builds it properly (touch, keyboard, screen readers), the editor checks reading age, and the clinical reviewer lists each statement for the surgeon.</p>
+</main>
+<footer><div class="in"><p>F-0047, a Sovereign Web delivery. Proposals only: nothing here changes the clinic sites. <a href="../">Home</a></p></div></footer>
+</body>
+</html>
